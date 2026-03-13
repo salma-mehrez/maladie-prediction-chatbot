@@ -1,0 +1,152 @@
+<!-- Inclure les fichiers de scripts Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNVQ8qw"
+    crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+    crossorigin="anonymous"></script>
+<!-- Inclure les fichiers de styles Bootstrap -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+    crossorigin="anonymous">
+{%  load static %}
+
+<!-- Ajoutez le lien CSS de Bootstrap -->
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<!-- Ajoutez le lien JS de jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Ajoutez le lien JS de Bootstrap -->
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>prediction page</title>
+    <style>
+       .conteneur {
+            height: 500px; /* Définit la hauteur de l'élément */
+            overflow-y: auto; /* Active le défilement vertical */
+            position: fixed;
+            top: 80px;
+            left: 80px;
+            width: 600px;
+            background-color:#ffffff;
+            border-radius: 10px;
+            align-items: center;
+            padding: 2%;
+                }
+        body{
+             background-image: url("{% static 'HeartPrediction/images/img1.jpg' %}");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        .main{
+          position: fixed;
+            top: 100px;
+            left: 80px;
+            width: 600px;
+            background-color:#ffffff;
+            border-radius: 10px;
+            align-items: center;
+            padding: 5%;
+        }
+        h1{
+            color: #0086b3;
+            font-size: 30px;
+            font-weight: bold;
+        }
+        input[type=submit]{
+            background-color: #4dc3ff;
+            border: 2px;
+            color: white;
+            padding: 8px 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand" href="#">Navbar</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavDropdown">
+    <ul class="navbar-nav">
+      <li class="nav-item active">
+        <a class="nav-link" href="/">Acceuil <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">à propos</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Pricing</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="/" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          les testes des maladiess
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+          <a class="dropdown-item" href="predict">maladie cardiaque</a>
+          <a class="dropdown-item" href="predictHypothyroid">Hypothyroid</a>
+          <a class="dropdown-item" href="predictKidney">maladie rénale</a>
+            <a class="dropdown-item" href="predictDiabete">Diabéte</a>
+            <a class="dropdown-item" href="predictAnemie">Anémie</a>
+            <a class="dropdown-item" href="predictAvc">Avc</a>
+
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+<p> Bienvenue à la page de prédiction </p>
+   <div align ="center " class ="main">
+     <h1> Prédiction de diabète  : </h1>
+     <form action="resultDiabete">
+           <table>
+              <tr>
+                 <td align="right">Pregnancies :</td>
+                 <td align=""left><input type="text" name="n1"></td>
+              </tr>
+              <tr>
+                 <td align="right">Glucose :</td>
+                 <td align=""left><input type="text" name="n2"></td>
+              </tr>
+              <tr>
+                 <td align="right">Blood pressure :</td>
+                 <td align=""left><input type="text" name="n3"></td>
+              </tr>
+              <tr>
+                 <td align="right">Skin thickness :</td>
+                 <td align=""left><input type="text" name="n4"></td>
+              </tr>
+              <tr>
+                 <td align="right">Insulin :</td>
+                 <td align=""left><input type="text" name="n5"></td>
+              </tr>
+              <tr>
+                 <td align="right">BMI :</td>
+                 <td align=""left><input type="text" name="n6"></td>
+              </tr>
+              <tr>
+                 <td align="right">Diabete pedigree function :</td>
+                 <td align=""left><input type="text" name="n7"></td>
+              </tr>
+              <tr>
+                 <td align="right">Age :</td>
+                 <td align=""left><input type="text" name="n8"></td>
+              </tr>
+           </table>
+           <input type="submit">
+
+     </form>
+     Result:{{ result2 }}
+   </div>
+</body>
+</html>

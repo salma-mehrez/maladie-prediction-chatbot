@@ -1,0 +1,260 @@
+<!-- Inclure les fichiers de scripts Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNVQ8qw"
+    crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+    crossorigin="anonymous"></script>
+<!-- Inclure les fichiers de styles Bootstrap -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+    crossorigin="anonymous">
+{%  load static %}
+<!-- Ajoutez le lien CSS de Bootstrap -->
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<!-- Ajoutez le lien JS de jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Ajoutez le lien JS de Bootstrap -->
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>prediction page</title>
+    <style>
+        .conteneur {
+            height: 500px; /* Définit la hauteur de l'élément */
+            overflow-y: auto; /* Active le défilement vertical */
+            position: fixed;
+            top: 80px;
+            left: 80px;
+            width: 600px;
+            background-color:#ffffff;
+            border-radius: 10px;
+            align-items: center;
+            padding: 2%;
+                }
+        body{
+             background-image: url("{% static 'HeartPrediction/images/img1.jpg' %}");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        .main{
+          position: fixed;
+            top: 80px;
+            left: 80px;
+            width: 600px;
+            background-color:#ffffff;
+            border-radius: 10px;
+            align-items: center;
+            padding: 2%;
+        }
+        h1{
+            color: #0086b3;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        input[type=submit]{
+            background-color: #4dc3ff;
+            border: 2px;
+            color: white;
+            padding: 8px 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand" href="#">Navbar</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavDropdown">
+    <ul class="navbar-nav">
+      <li class="nav-item active">
+        <a class="nav-link" href="/">Acceuil <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">à propos</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Pricing</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="/" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          les testes des maladies
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+          <a class="dropdown-item" href="predict">maladie cardiaque</a>
+          <a class="dropdown-item" href="predictHypothyroid">Hypothyroid</a>
+          <a class="dropdown-item" href="predictKidney">maladie rénale</a>
+            <a class="dropdown-item" href="predictDiabete">Diabéte</a>
+            <a class="dropdown-item" href="predictAnemie">Anémie</a>
+            <a class="dropdown-item" href="predictAvc">Avc</a>
+
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div class="conteneur"  align="center">
+    <form action="resultHypothyroid">
+        <table>
+			<tr>
+				<td>Age:</td>
+				<td><input type="text" name="age"></td>
+			</tr>
+			<tr>
+				<td>Sexe:</td>
+				<td>
+					<select name="sex">
+						<option value="0">Masculin</option>
+						<option value="1">Féminin</option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td>Traitement à la thyroxine:</td>
+
+                <td>
+                <input type="radio" name="thyroide" value="1">oui
+                    <input type="radio" name="thyroide" value="0">non
+                </td>
+			</tr>
+			<tr>
+				<td>Interrogation sur traitement à la thyroxine:</td>
+                <td>
+                    <input type="radio" name="surthyroide" value="1">oui
+                    <input type="radio" name="surthyroide" value="0">non
+                </td>
+            </tr>
+			<tr>
+				<td>Traitement médicamenteux antithyroïdien:</td>
+                <td>
+                    <input type="radio" name="antithyroidien" value="1">oui
+                    <input type="radio" name="antithyroidien" value="0">non
+                </td>
+			<tr>
+				<td>si le patient est malade ou non :</td>
+				<td>
+                    <input type="radio" name="sick" value="1">oui
+                    <input type="radio" name="sick" value="0">non
+                </td>
+			</tr>
+			<tr>
+				<td>Enceinte:</td>
+                <td>
+                    <input type="radio" name="enceinte" value="1">oui
+                    <input type="radio" name="enceinte" value="0">non
+                </td>
+            </tr>
+			<tr>
+				<td>Chirurgie de la thyroïde:</td>
+                <td>
+                    <input type="radio" name="thyroid_surgery" value="1">oui
+                    <input type="radio" name="thyroid_surgery" value="0">non
+                </td>
+			</tr>
+			<tr>
+				<td>Traitement à l'iode radioactif:</td>
+                <td>
+                    <input type="radio" name="I131_treatment" value="1">oui
+                    <input type="radio" name="I131_treatment" value="0">non
+                </td>
+			</tr>
+			<tr>
+				<td>Interrogation sur l'hypothyroïdie:</td>
+                <td>
+                    <input type="radio" name="query_hypothyroid" value="1">oui
+                    <input type="radio" name="query_hypothyroid" value="0">non
+                </td>
+			</tr>
+			<tr>
+				<td><label >Interrogation sur l'hyperthyroïdie:</label></td>
+                <td>
+                    <input type="radio" name="query_hyperthyroid" value="1">oui
+                    <input type="radio" name="query_hyperthyroid" value="0">non
+                </td>
+			</tr>
+			<tr>
+				<td>Prise de lithium:</label></td>
+                <td>
+                    <input type="radio" name="lithium" value="1">oui
+                    <input type="radio" name="lithium" value="0">non
+                </td>
+			</tr>
+			<tr>
+				<td>Goitre:</label></td>
+                <td>
+                    <input type="radio" name="goitre" value="1">oui
+                    <input type="radio" name="goitre" value="0">non
+                </td>
+			</tr>
+          <tr>
+  <td>tumor</td>
+  <td>
+    <select name="tumor">
+      <option value="0">Non</option>
+      <option value="1">Oui</option>
+    </select>
+  </td>
+</tr>
+
+<tr>
+  <td>hypopituitary</td>
+  <td>
+    <select name="hypopituitary">
+      <option value="0">Non</option>
+      <option value="1">Oui</option>
+    </select>
+  </td>
+</tr>
+
+<tr>
+  <td>psych</td>
+  <td>
+    <select name="psych">
+      <option value="0">Non</option>
+      <option value="1">Oui</option>
+    </select>
+  </td>
+</tr>
+
+<tr>
+  <td>TSH</td>
+  <td><input type="number"  type="text" name="TSH"></td>
+</tr>
+
+<tr>
+  <td>T3</td>
+  <td><input type="number"  type="text" name="T3"></td>
+</tr>
+
+<tr>
+  <td>TT4</td>
+  <td><input  type="number" type="text" name="TT4"></td>
+</tr>
+
+<tr>
+  <td>T4U</td>
+  <td><input type="text" name="T4U"></td>
+</tr>
+
+<tr>
+  <td>FTI</td>
+  <td><input type="number"  type="text" name="FTI"></td>
+</tr>
+        </table>
+        <input type="submit">
+    </form>
+    Resultat : {{result2}}
+</div>
+</body>
+</html>

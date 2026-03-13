@@ -1,0 +1,279 @@
+<!-- Inclure les fichiers de scripts Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+    integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+    integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNVQ8qw"
+    crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+    integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+    crossorigin="anonymous"></script>
+<!-- Inclure les fichiers de styles Bootstrap -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+    integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+    crossorigin="anonymous">
+{%  load static %}
+<!-- Ajoutez le lien CSS de Bootstrap -->
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<!-- Ajoutez le lien JS de jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Ajoutez le lien JS de Bootstrap -->
+<script src="{% static 'js/bootstrap.min.js' %}"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>prediction page</title>
+    <style>
+       .conteneur {
+            height: 500px; /* Définit la hauteur de l'élément */
+            overflow-y: auto; /* Active le défilement vertical */
+            position: fixed;
+            top: 80px;
+            left: 80px;
+            width: 600px;
+            background-color:#ffffff;
+            border-radius: 10px;
+            align-items: center;
+            padding: 2%;
+                }
+        body{
+             background-image: url("{% static 'HeartPrediction/images/img1.jpg' %}");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        .main{
+          position: fixed;
+            top: 100px;
+            left: 80px;
+            width: 600px;
+            background-color:#ffffff;
+            border-radius: 10px;
+            align-items: center;
+            padding: 5%;
+        }
+        h1{
+            color: #0086b3;
+            font-size: 30px;
+            font-weight: bold;
+        }
+        input[type=submit]{
+            background-color: #4dc3ff;
+            border: 2px;
+            color: white;
+            padding: 8px 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <a class="navbar-brand" href="#">Navbar</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavDropdown">
+    <ul class="navbar-nav">
+      <li class="nav-item active">
+        <a class="nav-link" href="/">Acceuil <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">à propos</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">Pricing</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="/" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          les testes des maladies
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+          <a class="dropdown-item" href="predict">maladie cardiaque</a>
+          <a class="dropdown-item" href="predictHypothyroid">Hypothyroid</a>
+          <a class="dropdown-item" href="predictKidney">maladie rénale</a>
+            <a class="dropdown-item" href="predictDiabete">Diabéte</a>
+            <a class="dropdown-item" href="predictAnemie">Anémie</a>
+            <a class="dropdown-item" href="predictAvc">Avc</a>
+
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div  class="conteneur" align="center">
+    <h1>  Veuillez saisir les informations suivantes : </h1>
+    <form action="resultKidney">
+       <table>
+  <tr>
+    <th>Âge (numérique)</th>
+    <td><input type="number" name="age"></td>
+  </tr>
+  <tr>
+    <th>Tension artérielle (numérique)</th>
+    <td><input type="number" name="tension_arterielle"></td>
+  </tr>
+  <tr>
+    <th>Gravité spécifique (nominale)</th>
+    <td>
+      <select name="gravite_specifique">
+        <option value="1.005">1.005</option>
+        <option value="1.010">1.010</option>
+        <option value="1.015">1.015</option>
+        <option value="1.020">1.020</option>
+        <option value="1.025">1.025</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Albumine (nominale)</th>
+    <td>
+      <select name="albumine">
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Sucre (nominal)</th>
+    <td>
+      <select name="sucre">
+        <option value="0">0</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Globules rouges (nominaux)</th>
+    <td>
+      <select name="globules_rouges">
+        <option value="1">normaux</option>
+        <option value="0">anormaux</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Cellule de pus (nominal)</th>
+    <td>
+      <select name="cellule_pus">
+        <option value="1">normal</option>
+        <option value="0">anormal</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Amas de cellules de pus (nominal)</th>
+    <td>
+      <select name="amas_cellules_pus">
+        <option value="1">présent</option>
+        <option value="0">non présent</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Bactéries (nominales)</th>
+    <td>
+      <select name="bacteries">
+        <option value="1">présentes</option>
+        <option value="0">non présentes</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th>Glycémie Aléatoire (numérique)</th>
+    <td><input type="number" name="glycemie_aleatoire"></td>
+  </tr>
+  <tr>
+    <th>Urée sanguine</th>
+    <td><input type="number" name="Uree_sanguine"></td>
+  </tr>
+           <tr>
+    <th>Créatinine sérique :</th>
+    <td><input type="number" name="Creatinine_serique"></td>
+  </tr>
+                <tr>
+    <th>Sodium  :</th>
+    <td><input type="number" name="Sodium"></td>
+  </tr>
+             <tr>
+    <th>Potassium :</th>
+    <td><input type="number" name="Potassium"></td>
+  </tr>
+                 <tr>
+    <th>Hémoglobine :</th>
+    <td><input type="number" name="Hémoglobine"></td>
+  </tr>
+                    <tr>
+    <th>Volume d'hématocrite :</th>
+    <td><input type="number" name="Volume_hematocrite"></td>
+  </tr>
+                         <tr>
+    <th>Numération des globules blancs :</th>
+    <td><input type="number" name="Numeration_des_globules_blancs"></td>
+  </tr>
+                         <tr>
+    <th>Numération des globules rouges  :</th>
+    <td><input type="number" name="Numeration_des_globules_rouges"></td>
+  </tr>
+
+           <tr>
+				<td>Hypertension (nominale) :</td>
+                <td>
+                    <input type="radio" name="Hypertension" value="1">oui
+                    <input type="radio" name="Hypertension" value="0">non
+                </td>
+            </tr>
+
+           <tr>
+				<td>Diabète sucré (nominal):</td>
+                <td>
+                    <input type="radio" name="Diabete_sucre" value="1">oui
+                    <input type="radio" name="Diabete_sucre" value="0">non
+                </td>
+            </tr>
+           <tr>
+				<td>Maladie coronarienne (nominale):</td>
+                <td>
+                    <input type="radio" name="Maladie_coronarienne" value="1">oui
+                    <input type="radio" name="Maladie_coronarienne" value="0">non
+                </td>
+            </tr>
+           <tr>
+				<td>Appétit (nominal):</td>
+                <td>
+                    <input type="radio" name="Appétit" value="0">Bon
+                    <input type="radio" name="Appétit" value="1">mauvais
+                </td>
+            </tr>
+             <tr>
+				<td>Œdème de la pédale (nominal) :</td>
+                <td>
+                    <input type="radio" name="Œdème_de_la_pédale" value="1">oui
+                    <input type="radio" name="Œdème_de_la_pédale" value="0">non
+                </td>
+            </tr>
+           <tr>
+				<td>Anémie (nominale):</td>
+                <td>
+                    <input type="radio" name="Anémie" value="1">oui
+                    <input type="radio" name="Anémie" value="0">non
+                </td>
+            </tr>
+        </table>
+        <input type="submit">
+    </form>
+    Resultat : {{result2}}
+</div>
+</body>
+</html>
